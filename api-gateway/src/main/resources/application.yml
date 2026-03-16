@@ -1,0 +1,75 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=0
+
+        - id: booking-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/bookings/**
+          filters:
+            - StripPrefix=0
+            - name: JwtAuthFilter
+
+        - id: tracking-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/tracking/**,/ws/tracking/**
+          filters:
+            - StripPrefix=0
+
+        - id: chat-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/chat/**,/ws/chat/**
+          filters:
+            - StripPrefix=0
+
+        - id: payment-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - StripPrefix=0
+            - name: JwtAuthFilter
+
+        - id: notification-service
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - StripPrefix=0
+
+        - id: admin-service
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/admin/**
+          filters:
+            - StripPrefix=0
+            - name: JwtAuthFilter
+
+jwt:
+  secret: roadrescue-super-secret-jwt-key-2024-minimum-256-bits-long
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

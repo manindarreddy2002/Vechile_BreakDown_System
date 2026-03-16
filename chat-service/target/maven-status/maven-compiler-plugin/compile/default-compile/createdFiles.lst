@@ -1,0 +1,7 @@
+com\roadrescue\chat\controller\ChatController.class
+com\roadrescue\chat\config\WebSocketConfig.class
+com\roadrescue\chat\ChatServiceApplication.class
+com\roadrescue\chat\service\ChatService.class
+com\roadrescue\chat\model\ChatMessage.class
+com\roadrescue\chat\model\ChatMessage$MessageType.class
+com\roadrescue\chat\repository\ChatRepository.class

@@ -1,0 +1,5 @@
+com\roadrescue\notification\model\Notification.class
+com\roadrescue\notification\NotificationServiceApplication.class
+com\roadrescue\notification\service\NotificationService.class
+com\roadrescue\notification\config\WebSocketConfig.class
+com\roadrescue\notification\controller\NotificationController.class

@@ -1,0 +1,11 @@
+com\roadrescue\auth\AuthServiceApplication.class
+com\roadrescue\auth\dto\RegisterRequest.class
+com\roadrescue\auth\controller\AuthController.class
+com\roadrescue\auth\dto\AuthResponse.class
+com\roadrescue\auth\dto\LoginRequest.class
+com\roadrescue\auth\repository\UserRepository.class
+com\roadrescue\auth\model\User$Role.class
+com\roadrescue\auth\model\User.class
+com\roadrescue\auth\config\SecurityConfig.class
+com\roadrescue\auth\service\AuthService.class
+com\roadrescue\auth\security\JwtUtil.class

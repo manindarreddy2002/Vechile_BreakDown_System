@@ -1,0 +1,100 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on: [zookeeper]
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on: [auth-service, booking-service]
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    depends_on: [mongodb]
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/roadrescue_auth
+
+  booking-service:
+    build: ./booking-service
+    ports:
+      - "8082:8082"
+    depends_on: [mongodb, kafka]
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/roadrescue_booking
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+  tracking-service:
+    build: ./tracking-service
+    ports:
+      - "8083:8083"
+    depends_on: [redis]
+    environment:
+      SPRING_DATA_REDIS_HOST: redis
+
+  chat-service:
+    build: ./chat-service
+    ports:
+      - "8084:8084"
+    depends_on: [mongodb]
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/roadrescue_chat
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "8085:8085"
+    depends_on: [mongodb]
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/roadrescue_payment
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "8086:8086"
+    depends_on: [mongodb, kafka]
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/roadrescue_notification
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+  admin-service:
+    build: ./admin-service
+    ports:
+      - "8087:8087"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on: [api-gateway]
+
+volumes:
+  mongo_data:

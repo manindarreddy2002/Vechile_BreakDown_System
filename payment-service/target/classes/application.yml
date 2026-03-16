@@ -1,0 +1,12 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: payment-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/roadrescue_payment
+
+razorpay:
+  key-id: your-razorpay-key-id
+  key-secret: your-razorpay-key-secret
